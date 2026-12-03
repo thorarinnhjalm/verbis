@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="is">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verbis · Rauntíma tal-í-tal túlkun í Evrópu</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --ink: #071A26;
+      --ink-surface: #0D2535;
+      --ink-border: rgba(255, 255, 255, 0.14);
+      --ink-muted: #9CB2C0;
+      --stone: #EEF1F2;
+      --paper: #FFFFFF;
+      --line: rgba(7, 26, 38, 0.12);
+      --text-main: #071A26;
+      --text-muted: #4A5D6A;
+      --brand-accent: #0B3D91;
+      --text-h2: clamp(1.75rem, 3.1vw, 2.5rem);
+      --text-body: 1.0625rem;
+      --text-sm: 0.875rem;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--paper);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      font-size: var(--text-body);
+      line-height: 1.55;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .display-h1 {
+      font-size: clamp(3rem, 7.2vw, 6rem);
+      line-height: 0.96;
+      letter-spacing: -0.04em;
+      font-weight: 600;
+    }
+
+    .section-h2 {
+      font-size: var(--text-h2);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      font-weight: 600;
+    }
+
+    .body-copy {
+      font-size: var(--text-body);
+      line-height: 1.6;
+      max-width: 60ch;
+    }
+
+    .small-copy {
+      font-size: var(--text-sm);
+      line-height: 1.5;
+    }
+
+    .ui-transition {
+      transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+                  color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--ink);
+      border-bottom: 1px solid transparent;
+    }
+
+    .site-header.scrolled {
+      border-bottom-color: var(--ink-border);
+      background-color: rgba(7, 26, 38, 0.94);
+      backdrop-filter: blur(10px);
+    }
+
+    .seg-track {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background-color: rgba(7, 26, 38, 0.04);
+    }
+
+    .seg-item {
+      padding: 7px 14px;
+      border-radius: 7px;
+      font-size: var(--text-sm);
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .seg-item[aria-selected="true"] {
+      background-color: var(--paper);
+      color: var(--text-main);
+      box-shadow: 0 1px 2px rgba(7, 26, 38, 0.08);
+    }
+
+    .field-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background-color: var(--paper);
+      color: var(--text-main);
+      font-size: var(--text-sm);
+      outline: none;
+      box-sizing: border-box;
+    }
+
+    .field-input:focus {
+      border-color: var(--ink);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .ui-transition { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================= -->
+  <!-- BORDERLESS SINGLE-LINE NAVIGATION                         -->
+  <!-- ========================================================= -->
+  <header id="site-header" class="site-header ui-transition">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 h-16 flex items-center justify-between gap-6">
+      <a href="#top" class="flex items-center gap-3 text-white no-underline shrink-0">
+        <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path d="M4.5 7L12.1 22.2C12.8 23.6 15.2 23.6 15.9 22.2L23.5 7" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M10.2 7L14 14.6L17.8 7" stroke="#60A5FA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="text-xl font-semibold tracking-tight text-white">Verbis</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 small-copy" style="color: var(--ink-muted);" aria-label="Aðalvalmynd">
+        <a href="#vandamal" class="hover:text-white no-underline ui-transition">Vandamálið</a>
+        <a href="#hermir" class="hover:text-white no-underline ui-transition">Sjá í notkun</a>
+        <a href="#cobranding" class="hover:text-white no-underline ui-transition">Vörumerki</a>
+        <a href="#gdpr" class="hover:text-white no-underline ui-transition">ESB og GDPR</a>
+      </nav>
+
+      <a href="#pilot" class="px-4 py-2 rounded-lg small-copy font-medium text-white no-underline ui-transition" style="background-color: rgba(255,255,255,0.12);">
+        Óska eftir kynningu
+      </a>
+    </div>
+  </header>
+
+  <!-- ========================================================= -->
+  <!-- HERO: MONUMENTAL HEADLINE + LIVE ACOUSTIC STAGE           -->
+  <!-- ========================================================= -->
+  <section id="top" class="text-white pt-14 sm:pt-20 pb-16 sm:pb-24" style="background-color: var(--ink);">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10">
+      <div class="max-w-5xl mx-auto text-center space-y-7">
+        <h1 class="display-h1 text-white m-0">
+          Hvert mál, eitt samtal.
+        </h1>
+        <p class="body-copy mx-auto m-0" style="color: var(--ink-muted);">
+          Rauntíma tal-í-tal túlkun fyrir banka, heilsugæslu og opinbera afgreiðslu. Hönnuð fyrir 100% ESB-vinnslu og skýra skjalfestingu.
+        </p>
+        <div class="pt-2">
+          <a href="#pilot" class="inline-block px-7 py-3.5 rounded-xl font-medium text-white no-underline ui-transition" style="background-color: #0A58CA; font-size: var(--text-body);">
+            Sækja um þátttöku í tilraunaverkefni
+          </a>
+        </div>
+      </div>
+
+      <!-- Wide Live Desk Preview Above the Fold -->
+      <div class="mt-14 sm:mt-16 rounded-2xl overflow-hidden" style="background-color: var(--ink-surface); border: 1px solid var(--ink-border);">
+        <div class="px-6 py-4 flex flex-wrap items-center justify-between gap-4" style="border-bottom: 1px solid var(--ink-border);">
+          <div class="small-copy text-white font-medium">Dæmi um afgreiðslusamtal í rauntíma</div>
+          <div>
+            <label for="hero-lang" class="sr-only">Tungumál viðskiptavinar</label>
+            <select id="hero-lang" onchange="updateHeroLang()" class="rounded-lg px-3 py-1.5 small-copy text-white cursor-pointer" style="background-color: rgba(255,255,255,0.08); border: 1px solid var(--ink-border);">
+              <option value="pl" style="color:#071A26;">Íslenska og Polski</option>
+              <option value="en" style="color:#071A26;">Íslenska og English</option>
+              <option value="ar" style="color:#071A26;">Íslenska og العربية</option>
+              <option value="uk" style="color:#071A26;">Íslenska og Українська</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12">
+          <div class="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-5">
+            <div class="space-y-2.5">
+              <div class="small-copy font-medium" style="color: var(--ink-muted);">Starfsmaður talar á íslensku</div>
+              <p class="text-xl sm:text-2xl font-medium text-white m-0 leading-snug">
+                „Fastir óverðtryggðir vextir til þriggja ára eru 7,45%. Uppgreiðslugjald gildir á binditímanum.“
+              </p>
+            </div>
+            <div class="small-copy" style="color: var(--ink-muted);">Hljóðstraumur í rauntíma innan ESB</div>
+          </div>
+
+          <div class="lg:col-span-2 flex items-center justify-center p-4" style="border-left: 1px solid var(--ink-border); border-right: 1px solid var(--ink-border);">
+            <canvas id="hero-wave" width="140" height="88" class="w-full max-w-[140px] h-22" aria-label="Hljóðbylgja"></canvas>
+          </div>
+
+          <div class="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-5" id="hero-target-box">
+            <div class="space-y-2.5">
+              <div class="small-copy font-medium" style="color: #93C5FD;" id="hero-target-label">Viðskiptavinur heyrir og les á pólsku</div>
+              <p class="text-xl sm:text-2xl font-medium text-white m-0 leading-snug" id="hero-target-text">
+                „Stałe oprocentowanie nieindeksowane na trzy lata wynosi 7,45%. Obowiązuje opłata za wcześniejszą spłatę.“
+              </p>
+            </div>
+            <div class="small-copy" style="color: var(--ink-muted);">Tal-í-tal þýðing og texti á borðspjaldtölvu</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- BAND 2: THE PROBLEM (STONE EDITORIAL SPLIT)               -->
+  <!-- ========================================================= -->
+  <section id="vandamal" class="py-20 sm:py-28" style="background-color: var(--stone);">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+      <div class="lg:col-span-5 space-y-5">
+        <h2 class="section-h2 m-0">Afgreiðslan þarf betri lausn en símaþýðingu.</h2>
+        <p class="body-copy m-0" style="color: var(--text-muted);">
+          Þúsundir samskipta fara fram á hverjum degi í bönkum, heilsugæslu og þjónustuverum þar sem starfsmaður og viðskiptavinur deila ekki tungumáli.
+        </p>
+      </div>
+
+      <div class="lg:col-span-7 divide-y" style="border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); border-color: var(--line);">
+        <div class="py-6 grid grid-cols-1 sm:grid-cols-12 gap-3" style="border-color: var(--line);">
+          <h3 class="sm:col-span-5 font-semibold m-0" style="font-size: var(--text-body);">Neytendaöpp brjóta persónuvernd</h3>
+          <p class="sm:col-span-7 small-copy m-0" style="color: var(--text-muted);">
+            Þegar starfsfólk grípur í almenn þýðingaröpp í síma fara viðkvæm gögn út fyrir Evrópu án vinnslusamnings, án samþykkis og án stýringar.
+          </p>
+        </div>
+        <div class="py-6 grid grid-cols-1 sm:grid-cols-12 gap-3" style="border-color: var(--line);">
+          <h3 class="sm:col-span-5 font-semibold m-0" style="font-size: var(--text-body);">Bið eftir túlki tefur þjónustu</h3>
+          <p class="sm:col-span-7 small-copy m-0" style="color: var(--text-muted);">
+            Að panta mannlegan túlk fyrir stutt afgreiðsluerindi kostar biðtíma og háar upphæðir, þótt erindið taki oft aðeins fimm mínútur.
+          </p>
+        </div>
+        <div class="py-6 grid grid-cols-1 sm:grid-cols-12 gap-3" style="border-color: var(--line);">
+          <h3 class="sm:col-span-5 font-semibold m-0" style="font-size: var(--text-body);">Engin skjalfesting fyrir báða aðila</h3>
+          <p class="sm:col-span-7 small-copy m-0" style="color: var(--text-muted);">
+            Viðskiptavinur fer út með mikilvægar upplýsingar um lánskjör, heilsu eða réttindi án þess að eiga afrit á eigin tungumáli.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- BAND 3: FULL INTERACTIVE LIVE DEMO (TELLER + KIOSK + ADMIN)-->
+  <!-- ========================================================= -->
+  <section id="hermir" class="py-20 sm:py-28" style="background-color: var(--paper);">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 space-y-8">
+
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6" style="border-bottom: 1px solid var(--line);">
+        <div class="space-y-3">
+          <h2 class="section-h2 m-0">Prófaðu kerfið í fullri notkun.</h2>
+          <p class="body-copy m-0" style="color: var(--text-muted);">
+            Smelltu á „Spila lifandi senu“ til að sjá rauntímastraum á báðum skjám, senda staðfestingarbeðni á spjaldtölvu viðskiptavinar eða skrifa nákvæma tölu beint á skjáinn.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="seg-track overflow-x-auto max-w-full" role="tablist" aria-label="Sjónarhorn hermis">
+            <button role="tab" aria-selected="true" id="dview-split" onclick="setDemoView('split')" class="seg-item ui-transition">Tveir skjáir</button>
+            <button role="tab" aria-selected="false" id="dview-teller" onclick="setDemoView('teller')" class="seg-item ui-transition">Starfsmaður</button>
+            <button role="tab" aria-selected="false" id="dview-kiosk" onclick="setDemoView('kiosk')" class="seg-item ui-transition">Spjaldtölva</button>
+            <button role="tab" aria-selected="false" id="dview-admin" onclick="setDemoView('admin')" class="seg-item ui-transition">Stjórnborð</button>
+          </div>
+
+          <label for="demo-lang" class="sr-only">Tungumál í hermi</label>
+          <select id="demo-lang" onchange="changeDemoLang()" class="px-3 py-2 rounded-lg small-copy bg-white cursor-pointer" style="border: 1px solid var(--line);">
+            <option value="pl">Polski (PL)</option>
+            <option value="en">English (EN)</option>
+            <option value="ar">العربية (AR)</option>
+          </select>
+
+          <button id="demo-play-btn" onclick="toggleDemoPlay()" class="px-5 py-2 rounded-lg small-copy font-medium text-white border-0 cursor-pointer ui-transition" style="background-color: var(--brand-accent);">
+            Spila lifandi senu
+          </button>
+        </div>
+      </div>
+
+      <!-- LIVE DESK VIEW (TELLER + KIOSK) -->
+      <div id="demo-desk-grid" class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-stretch">
+
+        <!-- Teller Console (Full Fidelity) -->
+        <div id="demo-teller-panel" class="xl:col-span-7 rounded-2xl overflow-hidden flex flex-col" style="border: 1px solid var(--line); background-color: var(--paper); min-height: 600px;">
+          <div class="px-6 py-4 flex flex-wrap items-center justify-between gap-3" style="background-color: #F7F8F9; border-bottom: 1px solid var(--line);">
+            <div class="flex items-center gap-3">
+              <span class="w-7 h-7 rounded-lg inline-flex items-center justify-center text-white text-xs font-semibold brand-bg ui-transition" style="background-color: var(--brand-accent);"><span class="brand-monogram">N</span></span>
+              <div>
+                <div class="small-copy font-semibold"><span class="brand-name">Norðurbanki</span> · Stúka 4</div>
+                <div class="small-copy" style="color: var(--text-muted); font-size: 12px;">Mál #NB-2026-8841 · Skjalfest með samþykki</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-4 small-copy">
+              <span id="demo-timer" class="font-medium">01:12</span>
+              <span style="color: var(--text-muted);">1,3 sek · europe-west1</span>
+            </div>
+          </div>
+
+          <div class="flex-1 grid grid-cols-1 md:grid-cols-12 min-h-0">
+            <!-- Transcript + Exact Number Input -->
+            <div class="md:col-span-8 flex flex-col justify-between" style="border-right: 1px solid var(--line);">
+              <div id="demo-teller-feed" class="p-6 space-y-4 overflow-y-auto" style="max-height: 410px;"></div>
+
+              <form onsubmit="sendDemoExact(event)" class="px-5 py-3 flex items-center gap-2.5" style="border-top: 1px solid var(--line); background-color: #FAFBFB;">
+                <input id="demo-exact-input" type="text" placeholder="Senda nákvæma tölu á skjá (t.d. 7,45% eða reikningsnúmer)..." class="flex-1 bg-transparent border-0 outline-none small-copy" style="color: var(--text-main);" />
+                <button type="submit" class="px-3 py-1.5 rounded-lg small-copy font-medium border-0 cursor-pointer" style="background-color: var(--stone); color: var(--text-main);">Senda</button>
+              </form>
+            </div>
+
+            <!-- Quiet Right Context & RiskFlag Column -->
+            <aside class="md:col-span-4 p-5 space-y-5" style="background-color: #FAFBFB;">
+              <div class="space-y-2">
+                <div class="small-copy font-semibold">Staða samtals</div>
+                <div class="divide-y small-copy" style="border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); border-color: var(--line);">
+                  <div class="py-2 flex justify-between"><span style="color: var(--text-muted);">Tungumál</span><span id="demo-ctx-lang" class="font-medium">Polski</span></div>
+                  <div class="py-2 flex justify-between"><span style="color: var(--text-muted);">Samþykki</span><span class="font-medium">Skráð 09:41</span></div>
+                  <div class="py-2 flex justify-between"><span style="color: var(--text-muted);">Spjaldtölva</span><span class="font-medium">Tengd</span></div>
+                  <div class="py-2 flex justify-between"><span style="color: var(--text-muted);">Varsla</span><span class="font-medium">Skjalfest</span></div>
+                </div>
+              </div>
+
+              <div id="demo-risk-box" class="space-y-2.5"></div>
+            </aside>
+          </div>
+
+          <!-- Teller Bottom Controls -->
+          <div class="px-6 py-4 flex flex-wrap items-center justify-between gap-4" style="border-top: 1px solid var(--line); background-color: var(--paper);">
+            <div class="flex flex-wrap items-center gap-4">
+              <div class="flex items-center gap-2.5">
+                <canvas id="demo-teller-wave" width="68" height="26" class="w-[68px] h-[26px]" aria-hidden="true"></canvas>
+                <span id="demo-mic-status" class="small-copy font-medium">Hljóðnemi virkur</span>
+              </div>
+
+              <div class="seg-track" role="tablist" aria-label="Hljóðnemahamur">
+                <button role="tab" aria-selected="true" id="dmode-auto" onclick="setDemoAudioMode('auto')" class="seg-item ui-transition">Sjálfvirkt</button>
+                <button role="tab" aria-selected="false" id="dmode-ptt" onclick="setDemoAudioMode('ptt')" class="seg-item ui-transition">Push-to-Talk</button>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-4">
+              <label class="flex items-center gap-2 small-copy cursor-pointer select-none">
+                <input type="checkbox" id="demo-pause" onchange="toggleDemoPause()" class="w-4 h-4 cursor-pointer" style="accent-color: #9A3412;" />
+                <span>Persónuverndarpása</span>
+              </label>
+              <button onclick="finishDemoSession()" class="px-4 py-2 rounded-xl small-copy font-medium text-white border-0 cursor-pointer" style="background-color: var(--ink);">
+                Ljúka samtali
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Customer Kiosk Tablet (Full Fidelity) -->
+        <div id="demo-kiosk-panel" class="xl:col-span-5 rounded-3xl overflow-hidden flex flex-col" style="border: 2px solid var(--ink); background-color: var(--paper); min-height: 600px;">
+          <div class="px-7 py-5 flex items-center justify-between" style="border-bottom: 1px solid var(--line);">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-xl inline-flex items-center justify-center text-white text-sm font-semibold brand-bg ui-transition" style="background-color: var(--brand-accent);"><span class="brand-monogram">N</span></span>
+              <span class="font-semibold brand-name">Norðurbanki</span>
+            </div>
+            <span id="demo-kiosk-lang" class="small-copy font-medium" style="color: var(--text-muted);">Polski</span>
+          </div>
+
+          <div id="demo-kiosk-body" class="flex-1 p-7 sm:p-8 flex flex-col justify-between gap-6" style="background-color: #F7F8F9;"></div>
+
+          <div class="px-7 py-4 flex items-center justify-between" style="border-top: 1px solid var(--line); background-color: var(--paper);">
+            <div class="flex items-center gap-2 small-copy font-medium">
+              <svg width="14" height="14" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <path d="M4.5 7L12.1 22.2C12.8 23.6 15.2 23.6 15.9 22.2L23.5 7" stroke="#071A26" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M10.2 7L14 14.6L17.8 7" stroke="#0A58CA" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Verbis</span>
+            </div>
+            <span id="demo-kiosk-trust" class="small-copy" style="color: var(--text-muted);">Bezpieczne tłumaczenie UE · Brak nagrania</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ORG ADMIN VIEW (SHOWN WHEN 'Stjórnborð' TAB SELECTED) -->
+      <div id="demo-admin-panel" class="hidden rounded-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12" style="border: 1px solid var(--line); background-color: var(--paper); min-height: 520px;">
+        <aside class="lg:col-span-3 p-6 space-y-6" style="background-color: #F7F8F9; border-right: 1px solid var(--line);">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg inline-flex items-center justify-center text-white text-sm font-semibold brand-bg" style="background-color: var(--brand-accent);"><span class="brand-monogram">N</span></span>
+            <div>
+              <div class="small-copy font-semibold brand-name">Norðurbanki</div>
+              <div class="small-copy" style="color: var(--text-muted); font-size: 12px;">OrgAdmin · ESB-læst</div>
+            </div>
+          </div>
+          <div class="space-y-1 small-copy">
+            <button onclick="setPitchAdminTab('history')" id="pat-history" class="w-full text-left px-3.5 py-2.5 rounded-lg border-0 cursor-pointer font-semibold bg-white" style="color: var(--text-main);">Viðskiptavinasaga</button>
+            <button onclick="setPitchAdminTab('usage')" id="pat-usage" class="w-full text-left px-3.5 py-2.5 rounded-lg border-0 cursor-pointer bg-transparent" style="color: var(--text-muted);">Notkun og tungumál</button>
+            <button onclick="setPitchAdminTab('audit')" id="pat-audit" class="w-full text-left px-3.5 py-2.5 rounded-lg border-0 cursor-pointer bg-transparent" style="color: var(--text-muted);">Endurskoðunarskrá</button>
+          </div>
+        </aside>
+        <div id="pitch-admin-body" class="lg:col-span-9 p-6 sm:p-8"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- BAND 4: CO-BRANDING (ARCHITECTURAL STONE)                 -->
+  <!-- ========================================================= -->
+  <section id="cobranding" class="py-20 sm:py-28" style="background-color: var(--stone);">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-6 space-y-5">
+        <h2 class="section-h2 m-0">Yfirbragð stofnunarinnar, traust Verbis.</h2>
+        <p class="body-copy m-0" style="color: var(--text-muted);">
+          Hver banki og stofnun fær eigið merki, eigin aðallit og eigin sérorðalista. Á sama tíma þekkja viðskiptavinir Verbis-traustborðann neðst á skjánum milli stofnana, rétt eins og Auðkenni.
+        </p>
+        <div class="pt-2">
+          <div class="seg-track flex-wrap" role="tablist" aria-label="Veldu stofnun">
+            <button role="tab" aria-selected="true" id="cb-bank" onclick="setBrand('bank')" class="seg-item ui-transition">Norðurbanki</button>
+            <button role="tab" aria-selected="false" id="cb-health" onclick="setBrand('health')" class="seg-item ui-transition">Heilsugæslan</button>
+            <button role="tab" aria-selected="false" id="cb-city" onclick="setBrand('city')" class="seg-item ui-transition">Borgarþjónusta</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 divide-y" style="border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); border-color: var(--line);">
+        <div class="py-5 flex justify-between gap-4 small-copy">
+          <span class="font-semibold">Sérorðalisti stofnunar</span>
+          <span id="cb-glossary" style="color: var(--text-muted);">Óverðtryggt lán, uppgreiðslugjald, greiðslumat</span>
+        </div>
+        <div class="py-5 flex justify-between gap-4 small-copy">
+          <span class="font-semibold">Skjalfesting og saga</span>
+          <span style="color: var(--text-muted);">Zero-Retention sjálfgefið eða tímabundin / skjalfest varsla</span>
+        </div>
+        <div class="py-5 flex justify-between gap-4 small-copy">
+          <span class="font-semibold">Afhending til viðskiptavinar</span>
+          <span style="color: var(--text-muted);">Einnota QR-kóði og 6-stafa PIN fyrir PDF-afrit</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- BAND 5: EU SOVEREIGNTY & GDPR (MARINE INK)                -->
+  <!-- ========================================================= -->
+  <section id="gdpr" class="py-20 sm:py-28 text-white" style="background-color: var(--ink);">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+      <div class="lg:col-span-5 space-y-5">
+        <h2 class="section-h2 text-white m-0">Hannað fyrir kröfur persónuverndarfulltrúa.</h2>
+        <p class="body-copy m-0" style="color: var(--ink-muted);">
+          Arkitektúr Verbis er skipulagður frá grunni til að uppfylla ströngustu GDPR-kröfur um gagnavistun innan Evrópusambandsins.
+        </p>
+      </div>
+
+      <div class="lg:col-span-7 divide-y" style="border-top: 1px solid var(--ink-border); border-bottom: 1px solid var(--ink-border); border-color: var(--ink-border);">
+        <div class="py-6 grid grid-cols-1 sm:grid-cols-12 gap-3" style="border-color: var(--ink-border);">
+          <h3 class="sm:col-span-5 font-semibold text-white m-0" style="font-size: var(--text-body);">Vertex AI í Evrópu</h3>
+          <p class="sm:col-span-7 small-copy m-0" style="color: var(--ink-muted);">
+            Rauntíma tal-í-tal túlkun keyrir á evrópskum netþjónum (europe-west1 / europe-west4) undir Google Cloud DPA án þess að samtöl séu nokkurn tímann notuð til þjálfunar.
+          </p>
+        </div>
+        <div class="py-6 grid grid-cols-1 sm:grid-cols-12 gap-3" style="border-color: var(--ink-border);">
+          <h3 class="sm:col-span-5 font-semibold text-white m-0" style="font-size: var(--text-body);">Zero-US auðkenning</h3>
+          <p class="sm:col-span-7 small-copy m-0" style="color: var(--ink-muted);">
+            Innskráning starfsmanna fer um ESB-hýstan OIDC-þjón eða beint um Microsoft Entra ID (ESB) stofnunarinnar. Ekkert Firebase Auth.
+          </p>
+        </div>
+        <div class="py-6 grid grid-cols-1 sm:grid-cols-12 gap-3" style="border-color: var(--ink-border);">
+          <h3 class="sm:col-span-5 font-semibold text-white m-0" style="font-size: var(--text-body);">Engin hljóðupptaka vistuð</h3>
+          <p class="sm:col-span-7 small-copy m-0" style="color: var(--ink-muted);">
+            Hljóð fer aðeins í streymi í vinnsluminni. Stofnanir velja sjálfar milli Zero-Retention, sjálfvirkrar TTL-eyðingar eða skjalfestrar textasögu með endurskoðunarskrá.
+          </p>
+        </div>
+        <div class="py-6 grid grid-cols-1 sm:grid-cols-12 gap-3" style="border-color: var(--ink-border);">
+          <h3 class="sm:col-span-5 font-semibold text-white m-0" style="font-size: var(--text-body);">Öruggt afrit í lok samtals</h3>
+          <p class="sm:col-span-7 small-copy m-0" style="color: var(--ink-muted);">
+            Viðskiptavinur skannar einnota QR-kóða, slær inn PIN og sækir PDF-afrit á sínu tungumáli sem er búið til í vinnsluminni. Engin ókóðuð bankasamtöl í tölvupósti.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- BAND 6: PILOT INTEREST FORM (GALLERY WHITE)               -->
+  <!-- ========================================================= -->
+  <section id="pilot" class="py-20 sm:py-28" style="background-color: var(--paper);">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+      <div class="lg:col-span-5 space-y-5">
+        <h2 class="section-h2 m-0">Leitum að 2 til 3 samstarfsaðilum í fyrsta tilraunaverkefni.</h2>
+        <p class="body-copy m-0" style="color: var(--text-muted);">
+          Verbis er í undirbúningi fyrir fyrstu útgáfu. Við bjóðum bönkum, sveitarfélögum og heilbrigðisstofnunum að taka þátt í stuttu, afmörkuðu tilraunaverkefni á 1 til 2 afgreiðsluborðum og móta lausnina með okkur.
+        </p>
+        <div class="pt-2 space-y-2 small-copy" style="color: var(--text-muted);">
+          <div>Hafðu samband beint til að bóka 20 mínútna kynningu.</div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7">
+        <form id="pilot-form" onsubmit="submitPilot(event)" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="space-y-1.5">
+              <label for="f-name" class="small-copy font-medium block">Nafn</label>
+              <input id="f-name" type="text" required placeholder="Jóna Jónsdóttir" class="field-input ui-transition" />
+            </div>
+            <div class="space-y-1.5">
+              <label for="f-org" class="small-copy font-medium block">Stofnun eða fyrirtæki</label>
+              <input id="f-org" type="text" required placeholder="Nafn banka eða stofnunar" class="field-input ui-transition" />
+            </div>
+          </div>
+          <div class="space-y-1.5">
+            <label for="f-email" class="small-copy font-medium block">Netfang</label>
+            <input id="f-email" type="email" required placeholder="nafn@stofnun.is" class="field-input ui-transition" />
+          </div>
+          <div class="space-y-1.5">
+            <label for="f-note" class="small-copy font-medium block">Hvaða þjónustu eða tungumál viltu helst prófa?</label>
+            <textarea id="f-note" rows="3" placeholder="T.d. afgreiðsla í útibúi, skjalfest saga og pólska/enska..." class="field-input ui-transition"></textarea>
+          </div>
+          <div class="pt-2 flex flex-wrap items-center justify-between gap-4">
+            <button type="submit" class="px-6 py-3 rounded-xl small-copy font-medium text-white border-0 cursor-pointer ui-transition" style="background-color: var(--ink);">
+              Senda fyrirspurn um kynningu
+            </button>
+            <span id="form-status" class="small-copy" style="color: #0D6B5D;"></span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-10" style="background-color: var(--stone); border-top: 1px solid var(--line);">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 flex flex-wrap items-center justify-between gap-4 small-copy" style="color: var(--text-muted);">
+      <div class="font-semibold" style="color: var(--text-main);">Verbis · verbis.is</div>
+      <div>Kynningarsíða fyrir tilraunaverkefni. Öll hönnun miðast við 100% ESB-vinnslu og GDPR.</div>
+    </div>
+  </footer>
+
+  <script>
+    const BRANDS = {
+      bank:   { name: 'Norðurbanki', mono: 'N', color: '#0B3D91', glossary: 'Óverðtryggt lán, uppgreiðslugjald, greiðslumat' },
+      health: { name: 'Heilsugæslan', mono: 'H', color: '#0D6B5D', glossary: 'Tilvísun, lyfseðill, sjúkratryggingar, bólusetning' },
+      city:   { name: 'Borgarþjónusta', mono: 'B', color: '#8E1F2F', glossary: 'Lögheimili, leikskólapláss, húsaleigubætur, byggingarleyfi' }
+    };
+
+    const HERO_TEXTS = {
+      pl: { label: 'Viðskiptavinur heyrir og les á pólsku', text: '„Stałe oprocentowanie nieindeksowane na trzy lata wynosi 7,45%. Obowiązuje opłata za wcześniejszą spłatę.“', rtl: false },
+      en: { label: 'Viðskiptavinur heyrir og les á ensku', text: '„The three-year fixed non-indexed rate is 7.45%. An early repayment fee applies during the fixed period.“', rtl: false },
+      ar: { label: 'Viðskiptavinur heyrir og les á arabísku', text: '«الفائدة الثابتة لمدة ثلاث سنوات هي 7.45% غير مرتبطة بالتضخم، وتطبق رسوم السداد المبكر.»', rtl: true },
+      uk: { label: 'Viðskiptavinur heyrir og les á úkraínsku', text: '«Фіксована неіндексована ставка на три роки становить 7,45%. Діє комісія за дострокове погашення.»', rtl: false }
+    };
+
+    const DEMO_SCENES = {
+      pl: {
+        name: 'Polski', rtl: false, trust: 'Bezpieczne tłumaczenie UE · Brak nagrania',
+        staffSpeaking: 'Doradca mówi...', customerSpeaking: 'Słucham Cię...',
+        listening: 'Mikrofon otwarty · Mów naturalnie', pttLabel: 'Przytrzymaj, aby mówić',
+        pauseTitle: 'Przerwa na prywatność', pauseSub: 'Mikrofon jest tymczasowo wyłączony. Doradca wkrótce wróci.',
+        confirmTitle: 'Potwierdzenie zrozumienia warunków', confirmBody: 'Stałe oprocentowanie 7,45% (3 lata) obejmuje opłatę za wcześniejszą spłatę.',
+        confirmYes: 'Tak, rozumiem', confirmMore: 'Proszę wyjaśnić dokładniej',
+        confirmedBadge: 'Klient potwierdził zrozumienie warunków.',
+        qrTitle: 'Rozmowa zakończona · Pobierz PDF', qrBody: 'Zeskanuj kod QR i wpisz kod PIN 749-201, aby pobrać transkrypcję po polsku (48 godz.).',
+        turns: [
+          { speaker: 'staff', is: 'Góðan daginn. Hvernig get ég aðstoðað þig í dag?', tr: 'Dzień dobry. W czym mogę dzisiaj pomóc?' },
+          { speaker: 'customer', is: 'Mig langar að skoða húsnæðislán með föstum vöxtum til þriggja ára.', tr: 'Chciałbym zapytać o kredyt hipoteczny ze stałym oprocentowaniem na trzy lata.' },
+          { speaker: 'staff', is: 'Fastir óverðtryggðir vextir til þriggja ára eru 7,45%. Uppgreiðslugjald gildir ef lánið er greitt upp á binditímanum.', tr: 'Stałe oprocentowanie nieindeksowane na trzy lata wynosi 7,45%. Obowiązuje opłata za wcześniejszą spłatę w okresie stałym.', risk: 'Lánskjör og uppgreiðslugjald nefnt.' },
+          { speaker: 'customer', is: 'Takk, ég skil það. Hvað þarf ég að koma með í greiðslumat?', tr: 'Dziękuję, rozumiem. Jakie dokumenty muszę przynieść do oceny zdolności kredytowej?' }
+        ]
+      },
+      en: {
+        name: 'English', rtl: false, trust: 'Secure EU interpretation · No audio saved',
+        staffSpeaking: 'Advisor speaking...', customerSpeaking: 'Listening to you...',
+        listening: 'Microphone open · Speak naturally', pttLabel: 'Hold to speak',
+        pauseTitle: 'Privacy pause', pauseSub: 'The microphone is temporarily muted. Your advisor will resume shortly.',
+        confirmTitle: 'Confirm understanding of terms', confirmBody: 'The 3-year fixed rate of 7.45% includes an early repayment fee.',
+        confirmYes: 'Yes, I understand', confirmMore: 'Please explain further',
+        confirmedBadge: 'Customer confirmed understanding of terms.',
+        qrTitle: 'Session ended · Download PDF', qrBody: 'Scan the QR code and enter PIN 749-201 to download your English transcript (48h).',
+        turns: [
+          { speaker: 'staff', is: 'Góðan daginn. Hvernig get ég aðstoðað þig í dag?', tr: 'Good morning. How can I help you today?' },
+          { speaker: 'customer', is: 'Mig langar að skoða húsnæðislán með föstum vöxtum til þriggja ára.', tr: 'I would like to look into a mortgage with a three-year fixed interest rate.' },
+          { speaker: 'staff', is: 'Fastir óverðtryggðir vextir til þriggja ára eru 7,45%. Uppgreiðslugjald gildir ef lánið er greitt upp á binditímanum.', tr: 'The three-year fixed non-indexed rate is 7.45%. An early repayment fee applies during the fixed period.', risk: 'Lánskjör og uppgreiðslugjald nefnt.' },
+          { speaker: 'customer', is: 'Takk, ég skil það. Hvað þarf ég að koma með í greiðslumat?', tr: 'Thank you, I understand. What documents do I need for the credit assessment?' }
+        ]
+      },
+      ar: {
+        name: 'العربية', rtl: true, trust: 'ترجمة آمنة داخل الاتحاد الأوروبي',
+        staffSpeaking: 'الموظف يتحدث...', customerSpeaking: 'نستمع إليك...',
+        listening: 'الميكروفون مفتوح · تحدث بشكل طبيعي', pttLabel: 'اضغط مع الاستمرار للتحدث',
+        pauseTitle: 'إيقاف مؤقت للخصوصية', pauseSub: 'الميكروفون مكتوم مؤقتاً. سيعود الموظف قريباً.',
+        confirmTitle: 'تأكيد فهم الشروط', confirmBody: 'الفائدة الثابتة 7.45% لمدة 3 سنوات تتضمن رسوم سداد مبكر.',
+        confirmYes: 'نعم، أفهم ذلك', confirmMore: 'يرجى التوضيح أكثر',
+        confirmedBadge: 'أكد العميل فهم الشروط.',
+        qrTitle: 'انتهت المحادثة · تنزيل PDF', qrBody: 'امسح رمز QR وأدخل رمز PIN 749-201 لتنزيل النص باللغة العربية.',
+        turns: [
+          { speaker: 'staff', is: 'Góðan daginn. Hvernig get ég aðstoðað þig í dag?', tr: 'صباح الخير. كيف يمكنني مساعدتك اليوم؟' },
+          { speaker: 'customer', is: 'Mig langar að skoða húsnæðislán með föstum vöxtum til þriggja ára.', tr: 'أرغب في الاستفسار عن قرض سكني بفائدة ثابتة لمدة ثلاث سنوات.' },
+          { speaker: 'staff', is: 'Fastir óverðtryggðir vextir til þriggja ára eru 7,45%. Uppgreiðslugjald gildir ef lánið er greitt upp á binditímanum.', tr: 'الفائدة الثابتة لمدة ثلاث سنوات هي 7.45% وتتضمن رسوم سداد مبكر.', risk: 'Lánskjör og uppgreiðslugjald nefnt.' },
+          { speaker: 'customer', is: 'Takk, ég skil það. Hvað þarf ég að koma með í greiðslumat?', tr: 'شكراً، أفهم ذلك. ما هي المستندات المطلوبة لتقييم القدرة الائتمانية؟' }
+        ]
+      }
+    };
+
+    let demo = {
+      brand: 'bank',
+      view: 'split',
+      lang: 'pl',
+      audioMode: 'auto',
+      msgs: [],
+      paused: false,
+      ended: false,
+      confirm: 'idle',
+      playing: false,
+      speakingNow: false,
+      seconds: 72,
+      adminTab: 'history'
+    };
+    let timers = [];
+
+    function updateHeroLang() {
+      const c = document.getElementById('hero-lang').value;
+      const h = HERO_TEXTS[c];
+      document.getElementById('hero-target-label').textContent = h.label;
+      document.getElementById('hero-target-text').textContent = h.text;
+      document.getElementById('hero-target-box').setAttribute('dir', h.rtl ? 'rtl' : 'ltr');
+    }
+
+    function setBrand(k) {
+      demo.brand = k;
+      const b = BRANDS[k];
+      document.documentElement.style.setProperty('--brand-accent', b.color);
+      document.querySelectorAll('.brand-bg').forEach(el => el.style.backgroundColor = b.color);
+      document.querySelectorAll('.brand-name').forEach(el => el.textContent = b.name);
+      document.querySelectorAll('.brand-monogram').forEach(el => el.textContent = b.mono);
+      document.getElementById('cb-glossary').textContent = b.glossary;
+      document.getElementById('demo-play-btn').style.backgroundColor = b.color;
+      ['bank','health','city'].forEach(id => {
+        document.getElementById('cb-' + id).setAttribute('aria-selected', id === k ? 'true' : 'false');
+      });
+      renderDemo();
+      renderPitchAdmin();
+    }
+
+    function setDemoView(v) {
+      demo.view = v;
+      ['split','teller','kiosk','admin'].forEach(id => {
+        document.getElementById('dview-' + id).setAttribute('aria-selected', id === v ? 'true' : 'false');
+      });
+      const deskGrid = document.getElementById('demo-desk-grid');
+      const teller = document.getElementById('demo-teller-panel');
+      const kiosk = document.getElementById('demo-kiosk-panel');
+      const admin = document.getElementById('demo-admin-panel');
+
+      if (v === 'admin') {
+        deskGrid.classList.add('hidden');
+        admin.classList.remove('hidden');
+        renderPitchAdmin();
+        return;
+      }
+
+      admin.classList.add('hidden');
+      deskGrid.classList.remove('hidden');
+
+      if (v === 'split') {
+        teller.classList.remove('hidden', 'xl:col-span-12');
+        teller.classList.add('xl:col-span-7');
+        kiosk.classList.remove('hidden', 'xl:col-span-12', 'max-w-xl', 'mx-auto', 'w-full');
+        kiosk.classList.add('xl:col-span-5');
+      } else if (v === 'teller') {
+        teller.classList.remove('hidden', 'xl:col-span-7');
+        teller.classList.add('xl:col-span-12');
+        kiosk.classList.add('hidden');
+      } else {
+        teller.classList.add('hidden');
+        kiosk.classList.remove('hidden', 'xl:col-span-5');
+        kiosk.classList.add('xl:col-span-12', 'max-w-xl', 'mx-auto', 'w-full');
+      }
+    }
+
+    function setDemoAudioMode(m) {
+      demo.audioMode = m;
+      document.getElementById('dmode-auto').setAttribute('aria-selected', m === 'auto' ? 'true' : 'false');
+      document.getElementById('dmode-ptt').setAttribute('aria-selected', m === 'ptt' ? 'true' : 'false');
+      renderDemo();
+    }
+
+    function stopDemo() {
+      timers.forEach(t => clearTimeout(t));
+      timers = [];
+      demo.playing = false;
+      demo.speakingNow = false;
+      document.getElementById('demo-play-btn').textContent = 'Spila lifandi senu';
+    }
+
+    function changeDemoLang() {
+      stopDemo();
+      demo.lang = document.getElementById('demo-lang').value;
+      demo.msgs = DEMO_SCENES[demo.lang].turns.slice(0, 2).map(t => ({ ...t }));
+      demo.confirm = 'idle';
+      demo.ended = false;
+      renderDemo();
+    }
+
+    function toggleDemoPlay() {
+      if (demo.view === 'admin') setDemoView('split');
+      if (demo.playing) { stopDemo(); renderDemo(); return; }
+      demo.paused = false;
+      demo.ended = false;
+      demo.confirm = 'idle';
+      demo.playing = true;
+      document.getElementById('demo-pause').checked = false;
+      document.getElementById('demo-play-btn').textContent = 'Stöðva senu';
+      demo.msgs = [];
+      renderDemo();
+
+      const turns = DEMO_SCENES[demo.lang].turns;
+      let delay = 150;
+      turns.forEach((turn, idx) => {
+        const tStart = setTimeout(() => {
+          demo.speakingNow = true;
+          const m = { speaker: turn.speaker, is: '', tr: '', risk: turn.risk, streaming: true };
+          demo.msgs.push(m);
+          const wIs = turn.is.split(' ');
+          const wTr = turn.tr.split(' ');
+          const n = Math.max(wIs.length, wTr.length);
+          for (let i = 0; i < n; i++) {
+            timers.push(setTimeout(() => {
+              m.is = wIs.slice(0, Math.min(wIs.length, i + 1)).join(' ');
+              m.tr = wTr.slice(0, Math.min(wTr.length, i + 1)).join(' ');
+              if (i === n - 1) {
+                m.streaming = false;
+                demo.speakingNow = false;
+                if (idx === turns.length - 1) {
+                  demo.playing = false;
+                  document.getElementById('demo-play-btn').textContent = 'Endurspila senu';
+                }
+              }
+              renderDemo();
+            }, i * 85));
+          }
+        }, delay);
+        timers.push(tStart);
+        delay += Math.max(turn.is.split(' ').length, turn.tr.split(' ').length) * 85 + 950;
+      });
+    }
+
+    function toggleDemoPause() {
+      demo.paused = document.getElementById('demo-pause').checked;
+      if (demo.paused) stopDemo();
+      renderDemo();
+    }
+
+    function sendDemoConfirm() {
+      demo.confirm = 'pending';
+      renderDemo();
+    }
+
+    function respondDemoConfirm(choice) {
+      demo.confirm = choice;
+      const s = DEMO_SCENES[demo.lang];
+      demo.msgs.push({
+        speaker: 'system',
+        is: choice === 'accepted'
+          ? 'Viðskiptavinur staðfesti skilning á skilmálum á ?kiosk (tímastimpill skráður).'
+          : 'Viðskiptavinur óskaði eftir nánari útskýringu á ?kiosk.',
+        tr: choice === 'accepted' ? s.confirmedBadge : s.confirmMore
+      });
+      renderDemo();
+    }
+
+    function sendDemoExact(e) {
+      e.preventDefault();
+      const inp = document.getElementById('demo-exact-input');
+      const val = inp.value.trim();
+      if (!val || demo.ended) return;
+      demo.msgs.push({ speaker: 'staff', is: val, tr: val, exact: true });
+      inp.value = '';
+      renderDemo();
+    }
+
+    function finishDemoSession() {
+      stopDemo();
+      demo.ended = true;
+      demo.paused = false;
+      document.getElementById('demo-pause').checked = false;
+      renderDemo();
+    }
+
+    function restartDemo() {
+      stopDemo();
+      demo.msgs = DEMO_SCENES[demo.lang].turns.slice(0, 2).map(t => ({ ...t }));
+      demo.confirm = 'idle';
+      demo.ended = false;
+      renderDemo();
+    }
+
+    function renderDemo() {
+      const s = DEMO_SCENES[demo.lang];
+      const b = BRANDS[demo.brand];
+      const dir = s.rtl ? 'dir="rtl"' : 'dir="ltr"';
+
+      document.getElementById('demo-ctx-lang').textContent = s.name;
+      document.getElementById('demo-kiosk-lang').textContent = s.name;
+      document.getElementById('demo-kiosk-trust').textContent = s.trust;
+      document.getElementById('demo-mic-status').textContent = demo.ended
+        ? 'Samtali lokið'
+        : demo.paused
+          ? 'Hljóðnemi þaggaður (pása)'
+          : demo.speakingNow
+            ? 'Þýðir tal í rauntíma...'
+            : 'Hljóðnemi virkur';
+
+      const feed = document.getElementById('demo-teller-feed');
+      if (demo.msgs.length === 0) {
+        feed.innerHTML = `<div class="small-copy" style="color: var(--text-muted);">Hljóðnemi er opinn. Smelltu á „Spila lifandi senu“ til að sjá rauntímastraum.</div>`;
+      } else {
+        feed.innerHTML = demo.msgs.map(m => {
+          if (m.speaker === 'system') {
+            return `<div class="py-2.5 px-3.5 rounded-lg small-copy font-medium" style="background-color:#EEF6FF; color:${b.color};">${m.is}</div>`;
+          }
+          return `
+            <div class="pb-3.5 space-y-1" style="border-bottom: 1px solid var(--line);">
+              <div class="flex items-center justify-between small-copy">
+                <span class="font-semibold" style="color:${m.speaker === 'staff' ? b.color : 'var(--text-main)'};">
+                  ${m.speaker === 'staff' ? (m.exact ? 'Starfsmaður (nákvæm færsla)' : 'Starfsmaður · Íslenska') : 'Viðskiptavinur · ' + s.name}
+                </span>
+                <span style="color: var(--text-muted); font-size: 12px;">${m.streaming ? 'streymir...' : '1,3 sek'}</span>
+              </div>
+              <div class="small-copy">${m.is}</div>
+              <div class="small-copy" style="color: var(--text-muted);" ${dir}>${m.tr}</div>
+              ${m.risk && !m.streaming ? `<div class="small-copy font-medium pt-1" style="color:#9A3412;">Ábending: ${m.risk}</div>` : ''}
+            </div>
+          `;
+        }).join('');
+        feed.scrollTop = feed.scrollHeight;
+      }
+
+      // RiskFlag Box in Right Context Column
+      const hasRisk = demo.msgs.some(m => m.risk && !m.streaming);
+      const riskBox = document.getElementById('demo-risk-box');
+      if (hasRisk && !demo.ended) {
+        if (demo.confirm === 'idle') {
+          riskBox.innerHTML = `
+            <div class="space-y-2.5 pt-2" style="border-top: 1px solid var(--line);">
+              <div class="small-copy font-semibold" style="color: #9A3412;">Áhættuatriði greint</div>
+              <p class="small-copy m-0" style="color: var(--text-muted);">Fastir vextir og uppgreiðslugjald komu fram. Sendu staðfestingarbeðni á spjaldtölvu viðskiptavinar.</p>
+              <button onclick="sendDemoConfirm()" class="w-full py-2 rounded-lg small-copy font-medium text-white border-0 cursor-pointer" style="background-color: ${b.color};">
+                Biðja um staðfestingu á ?kiosk
+              </button>
+            </div>
+          `;
+        } else if (demo.confirm === 'pending') {
+          riskBox.innerHTML = `
+            <div class="space-y-1.5 pt-2" style="border-top: 1px solid var(--line);">
+              <div class="small-copy font-semibold" style="color: ${b.color};">Beðið eftir staðfestingu</div>
+              <p class="small-copy m-0" style="color: var(--text-muted);">Viðskiptavinur sér nú staðfestingarkort á spjaldtölvunni til hægri.</p>
+            </div>
+          `;
+        } else {
+          riskBox.innerHTML = `
+            <div class="space-y-1.5 pt-2" style="border-top: 1px solid var(--line);">
+              <div class="small-copy font-semibold" style="color: #0D6B5D;">${demo.confirm === 'accepted' ? 'Skilningur staðfestur' : 'Óskaði eftir útskýringu'}</div>
+              <p class="small-copy m-0" style="color: var(--text-muted);">Skráð í samtalasögu með tímastimpli.</p>
+            </div>
+          `;
+        }
+      } else {
+        riskBox.innerHTML = `
+          <div class="space-y-1.5 pt-2" style="border-top: 1px solid var(--line);">
+            <div class="small-copy font-semibold">Sérorðalisti virkur</div>
+            <p class="small-copy m-0" style="color: var(--text-muted);">${b.glossary}.</p>
+          </div>
+        `;
+      }
+
+      // Customer Kiosk
+      const kiosk = document.getElementById('demo-kiosk-body');
+      if (demo.ended) {
+        kiosk.innerHTML = `
+          <div class="flex-1 flex flex-col justify-center space-y-5" ${dir}>
+            <div class="space-y-2">
+              <h3 class="text-2xl font-semibold m-0">${s.qrTitle}</h3>
+              <p class="small-copy m-0" style="color: var(--text-muted);">${s.qrBody}</p>
+            </div>
+            <div class="flex items-center gap-5 pt-1">
+              <svg width="108" height="108" viewBox="0 0 28 28" fill="none" class="bg-white p-2 rounded-xl shrink-0" style="border:1px solid var(--line);" aria-label="QR kóði">
+                <rect width="28" height="28" fill="#FFFFFF"/>
+                <rect x="2" y="2" width="7" height="7" stroke="#071A26" stroke-width="2"/>
+                <rect x="4.5" y="4.5" width="2" height="2" fill="#071A26"/>
+                <rect x="19" y="2" width="7" height="7" stroke="#071A26" stroke-width="2"/>
+                <rect x="21.5" y="4.5" width="2" height="2" fill="#071A26"/>
+                <rect x="2" y="19" width="7" height="7" stroke="#071A26" stroke-width="2"/>
+                <rect x="4.5" y="21.5" width="2" height="2" fill="#071A26"/>
+                <rect x="12" y="4" width="2" height="4" fill="#071A26"/>
+                <rect x="15" y="12" width="3" height="3" fill="${b.color}"/>
+                <rect x="12" y="19" width="2" height="6" fill="#071A26"/>
+                <rect x="18" y="19" width="6" height="2" fill="#071A26"/>
+              </svg>
+              <div>
+                <div class="small-copy" style="color: var(--text-muted);">PIN</div>
+                <div class="text-2xl font-semibold">749-201</div>
+              </div>
+            </div>
+          </div>
+          <div class="flex justify-end">
+            <button onclick="restartDemo()" class="small-copy font-medium bg-transparent border-0 underline cursor-pointer" style="color: var(--text-main);">Hefja nýtt samtal</button>
+          </div>
+        `;
+      } else if (demo.paused) {
+        kiosk.innerHTML = `
+          <div class="flex-1 flex flex-col justify-center space-y-2" ${dir}>
+            <h3 class="text-2xl font-semibold m-0">${s.pauseTitle}</h3>
+            <p class="small-copy m-0" style="color: var(--text-muted);">${s.pauseSub}</p>
+          </div>
+        `;
+      } else if (demo.confirm === 'pending') {
+        kiosk.innerHTML = `
+          <div class="flex-1 flex flex-col justify-center space-y-6" ${dir}>
+            <div class="space-y-2">
+              <div class="small-copy font-semibold" style="color: ${b.color};">${b.name}</div>
+              <h3 class="text-2xl font-semibold m-0">${s.confirmTitle}</h3>
+              <p class="m-0" style="color: var(--text-muted);">${s.confirmBody}</p>
+            </div>
+            <div class="space-y-3">
+              <button onclick="respondDemoConfirm('accepted')" class="w-full py-3.5 rounded-xl font-medium text-white border-0 cursor-pointer" style="background-color:${b.color};">${s.confirmYes}</button>
+              <button onclick="respondDemoConfirm('clarify')" class="w-full py-3.5 rounded-xl small-copy font-medium bg-white cursor-pointer" style="border: 1px solid var(--line); color: var(--text-main);">${s.confirmMore}</button>
+            </div>
+          </div>
+        `;
+      } else {
+        const spoken = demo.msgs.filter(m => m.speaker !== 'system');
+        const latest = spoken[spoken.length - 1];
+        const prev = spoken.length > 1 ? spoken[spoken.length - 2] : null;
+        kiosk.innerHTML = `
+          <div class="space-y-5" ${dir}>
+            <div class="flex items-center justify-between small-copy">
+              <span class="font-medium" style="color:${b.color};">${latest ? (latest.speaker === 'staff' ? b.name : s.name) : s.listening}</span>
+              <span style="color: var(--text-muted);">${demo.speakingNow ? (latest && latest.speaker === 'staff' ? s.staffSpeaking : s.customerSpeaking) : ''}</span>
+            </div>
+            ${prev ? `<p class="small-copy m-0 pb-4" style="color: var(--text-muted); border-bottom: 1px solid var(--line);">${prev.tr}</p>` : ''}
+            <p class="text-2xl sm:text-3xl font-semibold leading-snug m-0">${latest ? latest.tr : s.listening}</p>
+          </div>
+          <div class="pt-4" style="border-top: 1px solid var(--line);">
+            ${demo.audioMode === 'ptt'
+              ? `<button class="w-full py-3.5 rounded-xl small-copy font-medium text-white border-0 cursor-pointer" style="background-color:${b.color};">${s.pttLabel}</button>`
+              : `<div class="small-copy" style="color: var(--text-muted);" ${dir}>${s.listening}</div>`}
+          </div>
+        `;
+      }
+    }
+
+    function setPitchAdminTab(t) {
+      demo.adminTab = t;
+      ['history','usage','audit'].forEach(id => {
+        const el = document.getElementById('pat-' + id);
+        if (id === t) {
+          el.style.backgroundColor = '#FFFFFF';
+          el.style.color = 'var(--text-main)';
+          el.style.fontWeight = '600';
+        } else {
+          el.style.backgroundColor = 'transparent';
+          el.style.color = 'var(--text-muted)';
+          el.style.fontWeight = '500';
+        }
+      });
+      renderPitchAdmin();
+    }
+
+    function renderPitchAdmin() {
+      const b = BRANDS[demo.brand];
+      const body = document.getElementById('pitch-admin-body');
+      if (!body) return;
+      if (demo.adminTab === 'history') {
+        body.innerHTML = `
+          <div class="space-y-6">
+            <div class="pb-4" style="border-bottom: 1px solid var(--line);">
+              <h3 class="text-xl font-semibold m-0">Viðskiptavinasaga (${b.name})</h3>
+              <p class="small-copy m-0 mt-1" style="color: var(--text-muted);">Skjalfest samtöl í Firestore eur3 með samþykkistímastimpli og PDF/CRM útflutningi.</p>
+            </div>
+            <div class="divide-y small-copy" style="border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); border-color: var(--line);">
+              <div class="py-3.5 flex flex-wrap justify-between gap-2"><span class="font-semibold">NB-2026-8841 · Stúka 4 · Polski</span><span style="color: var(--text-muted);">Skjalfest · QR sótt 09:47</span></div>
+              <div class="py-3.5 flex flex-wrap justify-between gap-2"><span class="font-semibold">NB-2026-8839 · Stúka 2 · English</span><span style="color: var(--text-muted);">Skjalfest · Flutt í CRM</span></div>
+              <div class="py-3.5 flex flex-wrap justify-between gap-2"><span class="font-semibold">NB-2026-8834 · Stúka 4 · العربية</span><span style="color: var(--text-muted);">24 klst. sjálfvirk eyðing (TTL)</span></div>
+            </div>
+            <div class="p-5 rounded-xl space-y-2.5 small-copy" style="background-color:#F7F8F9; border: 1px solid var(--line);">
+              <div class="font-semibold">Samantekt · Mál NB-2026-8841</div>
+              <p class="m-0" style="color: var(--text-muted);">Viðskiptavinur óskaði eftir upplýsingum um óverðtryggt húsnæðislán með föstum vöxtum til þriggja ára (7,45%). Ráðgjafi fór yfir uppgreiðslugjald og viðskiptavinur staðfesti skilning á borðspjaldtölvu.</p>
+            </div>
+          </div>
+        `;
+      } else if (demo.adminTab === 'usage') {
+        body.innerHTML = `
+          <div class="space-y-6">
+            <div class="flex flex-wrap justify-between items-baseline gap-3 pb-4" style="border-bottom: 1px solid var(--line);">
+              <h3 class="text-xl font-semibold m-0">Mánaðarleg notkun</h3>
+              <span class="small-copy font-medium" style="color: ${b.color};">1.140 / 2.000 mín (57%)</span>
+            </div>
+            <div class="h-2.5 w-full rounded-full overflow-hidden" style="background-color: var(--stone);">
+              <div class="h-full rounded-full" style="width:57%; background-color:${b.color};"></div>
+            </div>
+            <div class="divide-y small-copy" style="border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); border-color: var(--line);">
+              <div class="py-3 flex justify-between"><span>Polski</span><span class="font-medium">41% · 467 mín</span></div>
+              <div class="py-3 flex justify-between"><span>English</span><span class="font-medium">28% · 319 mín</span></div>
+              <div class="py-3 flex justify-between"><span>Українська</span><span class="font-medium">14% · 160 mín</span></div>
+              <div class="py-3 flex justify-between"><span>العربية</span><span class="font-medium">10% · 114 mín</span></div>
+            </div>
+          </div>
+        `;
+      } else {
+        body.innerHTML = `
+          <div class="space-y-6">
+            <div class="pb-4" style="border-bottom: 1px solid var(--line);">
+              <h3 class="text-xl font-semibold m-0">Endurskoðunarskrá (Audit Log)</h3>
+              <p class="small-copy m-0 mt-1" style="color: var(--text-muted);">Óbreytanleg skrá yfir skoðanir, útflutning og eyðingar samkvæmt 32. gr. GDPR.</p>
+            </div>
+            <div class="divide-y small-copy" style="border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); border-color: var(--line);">
+              <div class="py-3.5 grid grid-cols-12 gap-2"><span class="col-span-3" style="color:var(--text-muted);">Í dag 09:47</span><span class="col-span-4 font-medium">Viðskiptavinur (QR+PIN)</span><span class="col-span-5">Sótti PDF-afrit fyrir mál NB-2026-8841</span></div>
+              <div class="py-3.5 grid grid-cols-12 gap-2"><span class="col-span-3" style="color:var(--text-muted);">Í dag 09:45</span><span class="col-span-4 font-medium">Guðrún Ó. (starfsmaður)</span><span class="col-span-5">Flutti mál NB-2026-8841 í CRM</span></div>
+              <div class="py-3.5 grid grid-cols-12 gap-2"><span class="col-span-3" style="color:var(--text-muted);">Í gær 16:10</span><span class="col-span-4 font-medium">Sigrún J. (DPO)</span><span class="col-span-5">Eyddi samtali NB-2026-8802 (GDPR 17. gr.)</span></div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function submitPilot(e) {
+      e.preventDefault();
+      const name = document.getElementById('f-name').value.trim();
+      const org = document.getElementById('f-org').value.trim();
+      const email = document.getElementById('f-email').value.trim();
+      const note = document.getElementById('f-note').value.trim();
+      const subject = encodeURIComponent(`Verbis tilraunaverkefni: ${org}`);
+      const body = encodeURIComponent(`Nafn: ${name}\nStofnun / fyrirtæki: ${org}\nNetfang: ${email}\n\nAthugasemd:\n${note || '(Engin athugasemd)'}`);
+      window.location.href = `mailto:thorarinnhjalmarsson@gmail.com?subject=${subject}&body=${body}`;
+      document.getElementById('form-status').textContent = `Takk ${name}. Póstforrit opnaðist með tilbúinni fyrirspurn.`;
+      e.target.reset();
+    }
+
+    // Live session timer
+    setInterval(() => {
+      if (!demo.paused && !demo.ended) {
+        demo.seconds++;
+        const m = String(Math.floor(demo.seconds / 60)).padStart(2, '0');
+        const sec = String(demo.seconds % 60).padStart(2, '0');
+        const el = document.getElementById('demo-timer');
+        if (el) el.textContent = m + ':' + sec;
+      }
+    }, 1000);
+
+    // Header scroll border
+    window.addEventListener('scroll', () => {
+      document.getElementById('site-header').classList.toggle('scrolled', window.scrollY > 12);
+    }, { passive: true });
+
+    // Acoustic Wave Canvases (Hero + Teller)
+    const hc = document.getElementById('hero-wave');
+    const hctx = hc.getContext('2d');
+    const tc = document.getElementById('demo-teller-wave');
+    const tctx = tc.getContext('2d');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let ph = 0;
+    let tph = 0;
+
+    function drawWaves() {
+      // Hero wave
+      const w = hc.width, h = hc.height;
+      hctx.clearRect(0, 0, w, h);
+      [
+        { amp: 13, freq: 0.055, sp: 1, col: 'rgba(96,165,250,0.9)', lw: 2 },
+        { amp: 8,  freq: 0.085, sp: 1.4, col: 'rgba(255,255,255,0.45)', lw: 1.5 }
+      ].forEach(l => {
+        hctx.beginPath();
+        hctx.strokeStyle = l.col;
+        hctx.lineWidth = l.lw;
+        for (let x = 0; x <= w; x += 2) {
+          const env = Math.sin((x / w) * Math.PI);
+          const y = h / 2 + Math.sin(x * l.freq + ph * l.sp) * l.amp * env;
+          if (x === 0) hctx.moveTo(x, y); else hctx.lineTo(x, y);
+        }
+        hctx.stroke();
+      });
+
+      // Teller wave
+      const tw = tc.width, th = tc.height;
+      tctx.clearRect(0, 0, tw, th);
+      const active = !demo.paused && !demo.ended;
+      const amp = !active ? 1 : (demo.speakingNow ? 9 : 3);
+      tctx.beginPath();
+      tctx.strokeStyle = active ? BRANDS[demo.brand].color : '#94A3B8';
+      tctx.lineWidth = 2;
+      for (let x = 0; x <= tw; x += 2) {
+        const env = Math.sin((x / tw) * Math.PI);
+        const y = th / 2 + Math.sin(x * 0.14 + tph) * amp * env;
+        if (x === 0) tctx.moveTo(x, y); else tctx.lineTo(x, y);
+      }
+      tctx.stroke();
+
+      if (!reduceMotion) {
+        ph += 0.045;
+        tph += demo.speakingNow ? 0.16 : 0.05;
+        requestAnimationFrame(drawWaves);
+      }
+    }
+
+    drawWaves();
+    changeDemoLang();
+    setBrand('bank');
+  </script>
+</body>
+</html>
